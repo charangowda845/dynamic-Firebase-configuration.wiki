@@ -21,7 +21,7 @@ Download google-services.json for each Firebase project:
 Go to your Firebase console > Project settings > Download google-services.json.
 Save them in a custom directory inside your project:
 
-android/app/firebase-configs/
+# android/app/firebase-configs/
 Example:
 
 google-services-IN.json
@@ -32,7 +32,7 @@ Download GoogleService-Info.plist for each Firebase project:
 Go to your Firebase console > Project settings > Download GoogleService-Info.plist.
 Save them in a custom directory inside your project:
 
-ios/firebase-configs/
+# ios/firebase-configs/
 Example:
 
 GoogleService-Info-IN.plist
