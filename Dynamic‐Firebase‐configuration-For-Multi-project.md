@@ -1,9 +1,11 @@
-Step 1: Install Required Libraries
+## Step 1: Install Required Libraries
 Install the core Firebase library for React Native:
 
 `npm install @react-native-firebase/app`
 Install additional Firebase modules for the features you need:
 Firestore:
+
+
 
 `npm install @react-native-firebase/firestore`
 Authentication:
@@ -12,7 +14,8 @@ Authentication:
 Messaging (FCM):
 
 `npm install @react-native-firebase/messaging`
-Step 2: Prepare Firebase Configuration Files
+***
+## Step 2: Prepare Firebase Configuration Files
 You need configuration files for both Android and iOS for each project.
 
 For Android:
@@ -21,7 +24,7 @@ Download google-services.json for each Firebase project:
 Go to your Firebase console > Project settings > Download google-services.json.
 Save them in a custom directory inside your project:
 
-# android/app/firebase-configs/
+### # android/app/firebase-configs/
 Example:
 
 google-services-IN.json
@@ -32,12 +35,13 @@ Download GoogleService-Info.plist for each Firebase project:
 Go to your Firebase console > Project settings > Download GoogleService-Info.plist.
 Save them in a custom directory inside your project:
 
-# ios/firebase-configs/
+### # ios/firebase-configs/
 Example:
 
 GoogleService-Info-IN.plist
 GoogleService-Info-EE.plist
-Step 3: Disable Automatic Firebase Initialization
+***
+## Step 3: Disable Automatic Firebase Initialization
 You must disable automatic Firebase initialization to allow dynamic configuration.
 
 For Android:
@@ -54,7 +58,9 @@ Remove or comment out the line:
 `objc`
 
 `[FIRApp configure];`
-Step 4: Create a Dynamic Firebase Initialization Function
+
+***
+## Step 4: Create a Dynamic Firebase Initialization Function
 
 
 Create a helper file (e.g., firebaseSetup.js) to handle dynamic Firebase initialization.
@@ -97,8 +103,8 @@ Create a helper file (e.g., firebaseSetup.js) to handle dynamic Firebase initial
 
   `return firebaseApp;`
 `};`
-
-Step 5: Add Buttons for Switching Firebase Projects
+***
+## Step 5: Add Buttons for Switching Firebase Projects
 In your main React Native component, add buttons to let users switch between Firebase projects.
 
 
@@ -125,8 +131,8 @@ In your main React Native component, add buttons to let users switch between Fir
 `};`
 
 `export default App;`
-
-Step 6: Use Firebase Services
+***
+## Step 6: Use Firebase Services
 Once Firebase is dynamically configured, you can use any Firebase service.
 
 Authentication Example:
@@ -161,19 +167,19 @@ Messaging Example:
 `import messaging from '@react-native-firebase/messaging';`
 
 `const setupNotifications = async () => {`
-  `try {`
-    `const token = await messaging().getToken();`
-    `console.log('FCM Token:', token);`
+ `try {`
+  `const token = await messaging().getToken();`
+  `console.log('FCM Token:', token);`
 
-    `messaging().onMessage(async (remoteMessage) => {`
-      `console.log('Foreground message:', remoteMessage);`
-    `});`
-  `} catch (error) {`
-    `console.error('Error setting up messaging:', error);`
-  `}`
+  `messaging().onMessage(async (remoteMessage) => {`
+   `console.log('Foreground message:', remoteMessage);`
+  `});`
+ `} catch (error) {`
+  `console.error('Error setting up messaging:', error);`
+ `}`
 `};`
-
-Step 7: Test Your Setup
+***
+## Step 7: Test Your Setup
 Run your app and click on the buttons to switch between Firebase projects.
 Verify that:
 Authentication works with the selected project.
